@@ -1,0 +1,15 @@
+name: HTTP contract
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.9.9
+      - run: deno fmt --check todo_api.ts todo_api_test.ts
+      - run: deno lint todo_api.ts todo_api_test.ts
+      - run: deno test
